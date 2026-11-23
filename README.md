@@ -1,6 +1,42 @@
 # CampusCarpool
 
-A student ride-sharing web application built with PHP, MySQL, HTML, CSS, JavaScript and Bootstrap 5.
+A smarter way to share rides. CampusCarpool is a web application for students who travel along the same route. A student with spare seats publishes a trip; other students search for it and request a seat — all in one place instead of scattered group-chat messages.
+
+# Features
+Accounts – register and log in with secure password hashing and session handling.
+Offer a ride – drivers publish pickup, destination, departure time, seats, fare and vehicle/car details.
+Find rides – passengers search by pickup point, destination and date; results update without a page reload.
+Booking management – passengers request seats; drivers accept or reject requests from My rides; passengers track status and cancel from My bookings.
+Safe seat counting – seats are deducted only when a request is accepted, using database transactions and row locks so the last seat cannot be double-booked.
+Women-only rides – female drivers can offer women-only rides; female passengers can filter for them or for female drivers.
+Privacy – car model and registration number are revealed to a passenger only after acceptance.
+Ratings – after a finished ride, driver and passenger can rate each other (1–5 stars).
+Ride management – drivers can edit, cancel (soft delete) or mark a ride completed.
+
+## Tech Stack
+Layer	Technology
+Frontend	HTML, CSS, Bootstrap 5, JavaScript (Fetch API)
+Backend	PHP 8+ (PDO, prepared statements, sessions)
+Database	MySQL / MariaDB (InnoDB)
+Local server	XAMPP (Apache + MySQL), phpMyAdmin
+
+## Project structure
+CampusCarpool/
+├── index.php, register.php, login.php      # public pages
+├── dashboard.php, find-ride.php, offer-ride.php, edit-ride.php,
+│   ride-details.php, my-rides.php, my-bookings.php,
+│   profile.php, trip.php, chat.php         # application pages
+├── api/                                    # JSON endpoints
+│   ├── auth/      (login, register, logout)
+│   ├── bookings/  (create, update)
+│   ├── profile/   (update)
+│   ├── ratings/   (create)
+│   └── rides/     (create, search, update, cancel, complete)
+├── config/        (config.php, db.php)     # app + database setup
+├── database/      (campuscarpool.sql, migration_001 … migration_005)
+├── includes/      (auth-check, validation, preferences, ratings, women-only, navbar, footer)
+├── css/                                    # stylesheets
+└── js/                                     # frontend scripts
 
 ## Requirements
 - XAMPP (Apache + MySQL)
@@ -20,32 +56,18 @@ A student ride-sharing web application built with PHP, MySQL, HTML, CSS, JavaScr
    - password: empty
 7. Visit `http://localhost/campuscarpool_work/`.
 
-## Women-only rides
-- Female drivers (profile gender = Female) see a **"Women riders only"** tick box on *Offer a ride* / *Edit ride*.
-- Women-only rides are hidden from every non-female user (Find rides, Dashboard, ride page) and cannot be booked or accepted by them (enforced on the server).
-- Female passengers get extra search filters: **Women-only rides** and **Female drivers only**.
-- Existing databases: import `database/migration_003_women_only.sql` once (adds `rides.women_only`).
+## Database Overview
+users – student accounts and profile details (email is unique).
+rides – ride details; driver_id references users.
+bookings – passenger requests; references both rides and users; unique on (ride_id, passenger_id).
+ratings – star ratings; references bookings and users; unique on (booking_id, rater_id).
 
-## Car details
-- Drivers enter the car name/model and car number when offering a ride (editable later).
-- Passengers see them only after the driver accepts their request (My bookings, ride page, trip page).
-- Existing databases: run `database/migration_004_car_details.sql` once.
-
-## First use
-- Register using an email address and password.
-- Log in, offer a ride, or search for rides.
-- A second account can request a seat.
-- The driver can accept/reject requests from **My Rides**.
-- Seats are deducted only when a request is accepted.
-
-## Project structure
-- `index.php`, `login.php`, `register.php`: public pages
-- `dashboard.php`, `offer-ride.php`, `find-ride.php`, `ride-details.php`, `my-rides.php`, `my-bookings.php`, `profile.php`: app pages
-- `api/`: JSON endpoints used by the frontend
-- `config/`: database and app configuration
-- `includes/`: shared layout and authentication helpers
-- `css/`, `js/`: frontend assets
-- `database/campuscarpool.sql`: database schema
+## Security Practices Used
+Passwords stored with password_hash() and checked with password_verify()
+PDO prepared statements throughout (protection against SQL injection)
+Session cookies set HttpOnly and SameSite=Lax; session ID regenerated after login/registration
+Server-side validation of all ride, profile and booking input
+Transactions + SELECT … FOR UPDATE to protect seat availability
 
 ## Notes
 - This is a college-project starter, not a production ride-hailing service.
