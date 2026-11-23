@@ -1,0 +1,24 @@
+<?php
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/includes/auth-check.php';
+require_login(); require_once __DIR__ . '/includes/women-only.php';
+$user = current_user($pdo);
+$pageTitle = 'Dashboard';
+require __DIR__ . '/includes/navbar.php';
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM rides WHERE driver_id=? AND status='active' AND departure_time >= NOW()");
+$stmt->execute([$user['user_id']]); $myRideCount = (int)$stmt->fetchColumn();
+$stmt = $pdo->prepare("SELECT COUNT(*) FROM bookings WHERE passenger_id=? AND status='pending'");
+$stmt->execute([$user['user_id']]); $pendingCount = (int)$stmt->fetchColumn();
+$stmt = $pdo->prepare("SELECT r.*, u.name AS driver_name FROM rides r JOIN users u ON r.driver_id=u.user_id WHERE r.status='active' AND r.available_seats>0 AND r.departure_time>=NOW() AND r.driver_id<>? " . (($user['gender'] ?? '') === 'female' ? '' : 'AND r.women_only=0 ') . "ORDER BY r.departure_time LIMIT 3");
+$stmt->execute([$user['user_id']]); $rides = $stmt->fetchAll();
+?>
+<div class="app-shell"><aside class="sidebar"><div class="sidebar-user"><div class="user-avatar"><?= strtoupper(substr($user['name'],0,1)) ?></div><div><strong><?= htmlspecialchars($user['name']) ?></strong><small><?= htmlspecialchars($user['branch'] ?: 'Student') ?> · Year <?= htmlspecialchars($user['year'] ?: '—') ?></small></div></div><span class="sidebar-label">MENU</span><a class="side-link active" href="dashboard.php">▦ <span>Overview</span></a><a class="side-link" href="find-ride.php">⌕ <span>Find rides</span></a><a class="side-link" href="offer-ride.php">＋ <span>Offer a ride</span></a><a class="side-link" href="my-rides.php">↗ <span>My rides</span></a><a class="side-link" href="my-bookings.php">▤ <span>My bookings</span></a><a class="side-link" href="profile.php">◉ <span>Profile</span></a><a class="side-link side-logout" href="api/auth/logout.php">↪ <span>Logout</span></a></aside>
+<section class="app-content">
+<div class="dashboard-hero"><div class="dashboard-hero-copy"><span class="eyebrow">CAMPUSCARPOOL · YOUR COMMUNITY</span><h1>Your journey.<br><em>Our community.</em></h1><p>Good journeys are better shared. Find a ride or offer an empty seat to someone heading your way.</p><div class="dashboard-hero-actions"><a class="btn btn-light" href="find-ride.php">Find a ride <span aria-hidden="true">→</span></a><a class="dashboard-hero-link" href="offer-ride.php">Offer a ride</a></div></div><div class="dashboard-hero-art" aria-hidden="true"><div class="hero-route-orbit"></div><div class="hero-route-card"><span class="hero-route-label">THE SHARED ROUTE</span><div class="hero-route-line"><i></i><b></b><i></i></div><div class="hero-route-places"><strong>Campus</strong><strong>City</strong></div><span class="hero-route-note">Less traffic. More connection.</span></div></div></div>
+<div class="page-heading dashboard-welcome"><div><span class="eyebrow">YOUR DASHBOARD</span><h2>Welcome back, <?= htmlspecialchars(explode(' ', $user['name'])[0]) ?></h2><p>Here's what's happening with your rides.</p></div><a class="btn btn-primary" href="offer-ride.php">＋ Offer a ride</a></div>
+<div class="dashboard-stats"><div class="metric-card"><span class="metric-icon purple-icon">↗</span><small>Upcoming rides offered</small><strong><?= $myRideCount ?></strong></div><div class="metric-card"><span class="metric-icon teal-icon">◷</span><small>Pending booking requests</small><strong><?= $pendingCount ?></strong></div><div class="metric-card"><span class="metric-icon coral-icon">✦</span><small>Campus community</small><strong>Connected</strong></div></div>
+<div class="content-heading"><div><h2>Rides you might like</h2><p>Upcoming rides shared by other students.</p></div><a href="find-ride.php" class="text-link">View all →</a></div>
+<div class="ride-list"><?php if (!$rides): ?><div class="empty-state"><div>🚗</div><h3>No rides to show yet</h3><p>Check back soon or offer a ride of your own.</p><a class="btn btn-primary" href="offer-ride.php">Offer a ride</a></div><?php else: foreach($rides as $ride): ?>
+<article class="ride-row"><div class="ride-date"><strong><?= date('d',strtotime($ride['departure_time'])) ?></strong><span><?= date('M',strtotime($ride['departure_time'])) ?></span></div><div class="ride-route"><strong><?= htmlspecialchars($ride['source']) ?> <span>→</span> <?= htmlspecialchars($ride['destination']) ?><?= !empty($ride['women_only']) ? ' ' . women_badge() : '' ?></strong><small><?= date('D, h:i A',strtotime($ride['departure_time'])) ?> · <?= htmlspecialchars($ride['driver_name']) ?></small></div><div class="ride-price"><strong>₹<?= number_format((float)$ride['fare'],0) ?></strong><small>per seat</small></div><a class="btn btn-outline-primary btn-sm" href="ride-details.php?id=<?= (int)$ride['ride_id'] ?>">View ride</a></article>
+<?php endforeach; endif; ?></div></section></div>
+<?php require __DIR__ . '/includes/footer.php'; ?>

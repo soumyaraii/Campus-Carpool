@@ -1,0 +1,37 @@
+/* CampusCarpool: ride preferences (driver's form field + passenger-facing box) */
+
+/* ---------- ride page: details on the left, preferences box on the right ---------- */
+.ride-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:22px;align-items:start}
+.trip-side{display:grid;gap:22px}
+
+/* ---------- the passenger-facing box ---------- */
+.pref-box{background:linear-gradient(180deg,#faf8ff 0%,#fff 65%);border:1px solid #e7e0ff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.pref-box-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pref-box-icon{flex:none;width:42px;height:42px;border-radius:14px;background:#eee9ff;display:grid;place-items:center;font-size:1.2rem}
+.pref-box-head h3{font-family:'Manrope','DM Sans',sans-serif;font-size:1rem;margin:0}
+.pref-box-head small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.pref-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pref-list li{position:relative;padding:12px 14px 12px 42px;background:#fff;border:1px solid var(--line);border-radius:13px;font-size:.9rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.pref-list li::before{content:"";position:absolute;left:17px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 4px #eee9ff}
+.pref-empty{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+
+/* ---------- the driver's form field ---------- */
+.pref-field{margin-top:22px;padding:18px;border:1px dashed #d9d0f7;border-radius:16px;background:#fcfbff}
+.pref-help{margin:2px 0 12px;color:var(--muted);font-size:.8rem}
+.pref-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pref-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#f0ecff;color:var(--purple);border-radius:20px;padding:5px 6px 5px 13px;font-size:.82rem;font-weight:700}
+.pref-chip>span{overflow-wrap:anywhere}
+.pref-x{flex:none;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:rgba(108,75,232,.14);color:var(--purple);font-size:.95rem;line-height:1;cursor:pointer}
+.pref-x:hover{background:var(--purple);color:#fff}
+.pref-add{display:flex;gap:8px}
+.pref-add input{flex:1;min-width:0}
+.pref-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px;color:var(--muted);font-size:.76rem}
+.pref-suggest button{border:1px solid #e1d9ff;background:#fff;color:var(--purple);border-radius:20px;padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer}
+.pref-suggest button:hover:not(:disabled){background:#f0ecff}
+.pref-suggest button:disabled{opacity:.4;cursor:default}
+.pref-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:.74rem}
+.pref-note{color:#c45d4f}
+
+@media (max-width:860px){
+  .ride-split{grid-template-columns:1fr}
+}

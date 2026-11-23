@@ -1,0 +1,92 @@
+/* CampusCarpool: trip details + chat pages (uses the colour variables from style.css) */
+
+.trip-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;font-size:.85rem;text-decoration:none;margin-bottom:18px}
+.trip-back:hover{color:var(--purple)}
+
+/* ---------- hero ---------- */
+.trip-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;color:#fff;background:linear-gradient(135deg,#6c4be8 0%,#5134c5 55%,#3f2a9f 100%);box-shadow:0 18px 50px rgba(81,52,197,.28)}
+.trip-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08)}
+.trip-hero::before{content:"";position:absolute;left:-40px;bottom:-90px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.06)}
+.trip-hero-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.trip-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:30px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.trip-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.28)}
+.trip-badge.past::before{background:#cfc8ee;box-shadow:none}
+.trip-countdown{font-size:.84rem;font-weight:700;opacity:.92}
+
+.trip-route{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.7fr) minmax(0,1fr);align-items:center;gap:14px}
+.trip-place small{display:block;font-size:.64rem;letter-spacing:.14em;font-weight:800;opacity:.72;margin-bottom:5px}
+.trip-place strong{display:block;font-family:'Manrope','DM Sans',sans-serif;font-size:1.55rem;line-height:1.2;overflow-wrap:anywhere}
+.trip-place.end{text-align:right}
+.trip-path{display:flex;align-items:center;gap:8px}
+.trip-path span{flex:1;border-top:2px dashed rgba(255,255,255,.45)}
+.trip-path i{font-style:normal;font-size:1.35rem}
+
+.trip-when{position:relative;z-index:1;display:flex;gap:34px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}
+.trip-when small{display:block;font-size:.62rem;letter-spacing:.14em;font-weight:800;opacity:.7;margin-bottom:4px}
+.trip-when strong{font-size:.98rem}
+
+/* ---------- layout + cards ---------- */
+.trip-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.trip-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.trip-card h3{font-family:'Manrope','DM Sans',sans-serif;font-size:1.02rem;margin:0 0 16px}
+.trip-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trip-tile{background:#faf9fe;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.trip-tile small{display:block;color:#9692a4;font-size:.62rem;letter-spacing:.1em;font-weight:800;margin-bottom:6px}
+.trip-tile strong{font-size:1.05rem}
+.trip-tile.accent{background:#f0ecff;border-color:#e1d9ff}
+.trip-tile.accent strong{color:var(--purple)}
+.trip-note{margin-top:16px;padding:14px 16px;background:#fff9e8;border:1px solid #fbe9b0;border-radius:14px;font-size:.86rem;color:#6d5a1e}
+.trip-note b{display:block;font-size:.66rem;letter-spacing:.1em;margin-bottom:4px}
+.trip-hint{margin:16px 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+.trip-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- people ---------- */
+.person-card{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #f1eff6}
+.person-card:first-of-type{padding-top:0}
+.person-card:last-child{border-bottom:0;padding-bottom:0}
+.person-avatar{width:48px;height:48px;flex:none;border-radius:16px;background:linear-gradient(135deg,#eee9ff,#dcd2ff);color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.person-info{flex:1;min-width:0}
+.person-info strong{display:block;font-size:.96rem}
+.person-info small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.chip{display:inline-block;background:#f0ecff;color:var(--purple);border-radius:20px;padding:2px 10px;font-size:.68rem;font-weight:800;margin:6px 6px 0 0}
+.chip.teal{background:#e2f7f0;color:#20816c}
+.person-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- chat ---------- */
+.chat-shell{display:flex;flex-direction:column;height:min(700px,calc(100vh - 230px));min-height:500px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chat-head .person-avatar{width:44px;height:44px;font-size:1.05rem}
+.chat-head-info{flex:1;min-width:0}
+.chat-head-info strong{display:block;font-size:.98rem}
+.chat-head-info small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-notice{background:#fff9e8;border-bottom:1px solid #fbe9b0;color:#6d5a1e;font-size:.78rem;padding:9px 20px}
+.chat-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:22px 20px;background:#f8f7fc}
+.chat-system{align-self:center;max-width:92%;text-align:center;background:#ece8fa;color:#5b5675;border-radius:20px;padding:6px 14px;font-size:.74rem;font-weight:600}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);font-size:.88rem}
+.chat-empty div{font-size:2.2rem;margin-bottom:6px}
+.msg{max-width:min(78%,460px);padding:10px 14px;border-radius:18px;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--purple);color:#fff;border-bottom-right-radius:6px}
+.msg time{display:block;margin-top:4px;text-align:right;font-size:.62rem;opacity:.72}
+.chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px 0;border-top:1px solid var(--line)}
+.chat-chip{border:1px solid #e1d9ff;background:#faf8ff;color:var(--purple);border-radius:20px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.chat-chip:hover{background:#f0ecff}
+.chat-form{display:flex;gap:10px;padding:12px 20px 16px}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:.92rem;outline:0}
+.chat-form input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,75,232,.12)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .trip-layout{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .trip-hero{padding:22px 20px}
+  .trip-route{grid-template-columns:1fr;gap:6px}
+  .trip-place.end{text-align:left}
+  .trip-path{height:34px;flex-direction:column;gap:2px}
+  .trip-path span{border-top:0;border-left:2px dashed rgba(255,255,255,.45);min-height:6px}
+  .trip-path i{transform:rotate(90deg)}
+  .trip-place strong{font-size:1.3rem}
+  .trip-when{gap:22px}
+  .trip-card{padding:20px 18px}
+  .chat-shell{height:calc(100vh - 200px);min-height:440px;border-radius:18px}
+}

@@ -1,0 +1,48 @@
+/* CampusCarpool: star ratings (badge, star picker, rating states) -- tuned to the navy / cream theme */
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- "★ 4.8 (12)" / "New" badge shown next to names ---------- */
+.rating-badge{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;vertical-align:middle;border-radius:20px;background:#fdf0cf;color:#6b4500;font-size:.72rem;font-weight:800;white-space:nowrap}
+.rating-badge small{margin:0;font-size:.68rem;font-weight:700;opacity:.8}
+.rating-badge.new{background:var(--cc-sage,#e9edf3);color:var(--cc-green,#17263f)}
+
+/* ---------- the star picker (no JavaScript needed for the colouring) ----------
+   DOM order is 5,4,3,2,1 and the row is reversed, so "1 star" shows on the left.
+   "input:checked ~ label" lights the chosen star and every star to its left. */
+.star-picker{position:relative;display:inline-flex;flex-direction:row-reverse;gap:2px}
+.star-picker input{position:absolute;opacity:0;pointer-events:none}
+.star-picker label{font-size:2.3rem;line-height:1;color:#7f8c9d;cursor:pointer;transition:color .12s,transform .12s}
+.star-picker label:hover,
+.star-picker label:hover ~ label,
+.star-picker input:checked ~ label{color:#b7791f}
+.star-picker label:hover{transform:scale(1.12)}
+.star-picker input:focus-visible + label{outline:2px solid var(--cc-green-2,#456b91);outline-offset:2px;border-radius:6px}
+
+.rating-form{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
+.rating-hint{color:#5f6b7a;font-size:.74rem}
+.rating-msg{min-height:1em;color:#b4412f;font-size:.78rem;font-weight:600}
+
+/* ---------- states ---------- */
+.rate-done{margin:12px 0 0;color:var(--ink,#17263f);font-size:.88rem;font-weight:700;line-height:1.6}
+.rate-done small{color:#5f6b7a;font-weight:500}
+.stars{color:#b7791f;letter-spacing:2px;font-size:1.05rem;white-space:nowrap}
+.rate-done-inline{display:inline-flex;align-items:center;gap:6px;color:#5f6b7a;font-size:.78rem;font-weight:700}
+.rate-wait{margin:0 0 12px;color:#5f6b7a;font-size:.84rem;line-height:1.55}
+.rate-card .rate-wait{margin:0}
+.status-completed{background:#e3f1ea;color:#1f6849}
+
+/* the soft-amber "Rate" call-to-action (instead of Bootstrap's bright yellow) */
+.btn-rate{background:#fdf0cf;border:1px solid #e7c98f;color:#6b4500;font-weight:700}
+.btn-rate:hover,.btn-rate:focus{background:#f8e4b0;border-color:#d9b25f;color:#563700}
+
+/* ---------- profile summary ---------- */
+.rating-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.rating-stat{background:#fff;border:1px solid var(--line,#e7e1d7);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.rating-stat small{display:block;color:#5f6b7a;font-size:.62rem;font-weight:800;letter-spacing:.12em;margin-bottom:8px}
+.rating-stat .rating-badge{margin-left:0;padding:5px 14px;font-size:1rem}
+
+@media (max-width:560px){
+  .rating-summary{grid-template-columns:1fr}
+  .star-picker label{font-size:2.6rem}
+}

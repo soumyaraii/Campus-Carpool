@@ -1,0 +1,21 @@
+-- migration_005_ratings.sql
+-- Creates the `ratings` table used by api/ratings/create.php and includes/ratings.php.
+-- Run this once in phpMyAdmin (select the `campuscarpool` database -> Import / SQL tab)
+-- AFTER importing database/campuscarpool.sql.
+
+CREATE TABLE IF NOT EXISTS ratings (
+  rating_id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  booking_id  INT UNSIGNED NOT NULL,
+  rater_id    INT UNSIGNED NOT NULL,
+  ratee_id    INT UNSIGNED NOT NULL,
+  ratee_role  ENUM('driver','passenger') NOT NULL,
+  stars       TINYINT UNSIGNED NOT NULL,
+  created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (rating_id),
+  UNIQUE KEY uq_rating_once (booking_id, rater_id),
+  KEY idx_ratee (ratee_id, ratee_role),
+  CONSTRAINT chk_stars CHECK (stars BETWEEN 1 AND 5),
+  CONSTRAINT fk_ratings_booking FOREIGN KEY (booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE,
+  CONSTRAINT fk_ratings_rater   FOREIGN KEY (rater_id)   REFERENCES users(user_id)       ON DELETE CASCADE,
+  CONSTRAINT fk_ratings_ratee   FOREIGN KEY (ratee_id)   REFERENCES users(user_id)       ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
