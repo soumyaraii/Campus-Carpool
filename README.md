@@ -1,201 +1,139 @@
-# 🚗 CampusCarpool
+# CampusCarpool
 
-### A Smarter Way to Share Campus Rides
+**Your journey. Our community.**
 
----
+A full-stack campus ride-sharing platform designed to make student commuting more affordable, convenient and sustainable.
 
-## 📌 Overview
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 
-CampusCarpool is a full-stack web application designed to simplify ride-sharing among university students. It connects students travelling along similar routes, enabling affordable, convenient and sustainable daily commuting.
-
-The platform provides a centralized system for:
-
-- 🚘 Offering and discovering rides
-- 📍 Route-based ride searching
-- 🎟️ Seat booking and management
-- 👩 Women-only ride preferences
-- ⭐ Post-trip ratings and feedback
-- 🌱 Sustainable campus transportation
+![CampusCarpool Dashboard](screenshots/dashboard.png)
 
 ---
 
-## 🚀 Key Features
+## Overview
 
-### 🔹 1. User Authentication
+CampusCarpool connects university students travelling along similar routes through a centralized ride-sharing platform.
 
-- User registration and login
-- Session-based authentication
-- Secure password hashing
-- Personalized user profiles
+Traditional ride-sharing arrangements through group chats often result in scattered information, uncertain seat availability and communication gaps. CampusCarpool simplifies this process by integrating ride discovery, publishing, booking management and passenger preferences into a single application.
 
-### 🔹 2. Ride Publishing
+## Key Features
 
-- Publish rides with pickup and destination locations
-- Specify departure time, available seats and fare
-- Add vehicle details and ride preferences
-- Edit, cancel or complete rides
-
-### 🔹 3. Smart Ride Search
-
-- Search rides by pickup location, destination and date
-- View available seats and fare information
-- Filter rides based on preferences
-- Discover active and upcoming rides
-
-### 🔹 4. Booking Management
-
-- Request seats in available rides
-- Accept or reject passenger requests
-- Track booking status
-- Cancel eligible bookings
-
-### 🔹 5. Dynamic Seat Management
-
-- Automatically update seat availability upon booking acceptance
-- Restore available seats after eligible cancellations
-- Prevent overbooking using database transactions and row-level locking
-
-### 🔹 6. Women-Only Rides & Privacy
-
-- Women-only ride options for eligible drivers
-- Female-driver search filters
-- Restricted access to vehicle details until booking confirmation
-
-### 🔹 7. Ratings & Feedback
-
-- Post-trip ratings for drivers and passengers
-- Feedback mechanism to encourage accountability
-
-### 🔹 8. Responsive User Interface
-
-- Clean and intuitive navigation
-- Responsive layouts using Bootstrap 5
-- Dedicated dashboards for ride and booking management
+| Feature | Description |
+|---|---|
+| User Authentication | Account registration, login and session management |
+| Ride Publishing | Create, edit, cancel and complete rides |
+| Ride Discovery | Search rides by pickup location, destination and date |
+| Booking Management | Request, accept, reject and cancel bookings |
+| Dynamic Seat Management | Automatically update seat availability based on booking status |
+| Women-Only Rides | Gender-based ride preferences and female-driver filtering |
+| Vehicle Privacy | Reveal vehicle details after booking acceptance |
+| Ratings and Feedback | Post-trip ratings for drivers and passengers |
+| Responsive Interface | Consistent and responsive user experience |
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
-### 💻 Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-
-### 🧠 Backend
-
-- PHP
-- PHP Data Objects (PDO)
-- Session-based authentication
-- JSON API endpoints
-
-### 🗄️ Database
-
-- MySQL
-- Relational database design
-- Foreign keys and constraints
-- Transactions and row-level locking
-
-### 🔧 Development Tools
-
-- XAMPP
-- Apache
-- phpMyAdmin
-- Git & GitHub
-- Visual Studio Code
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript, Bootstrap 5 |
+| Backend | PHP |
+| Database | MySQL |
+| Database Connectivity | PHP PDO |
+| API Communication | Fetch API, JSON |
+| Development Environment | XAMPP, Apache, phpMyAdmin |
+| Version Control | Git, GitHub |
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
-CampusCarpool follows a modular architecture that separates the user interface, application logic, API endpoints and database operations.
+The application follows a modular architecture that separates presentation, application logic and database operations.
 
 ```mermaid
 flowchart TD
-    A[User] --> B[Frontend Interface]
-    B --> C[JavaScript Fetch API]
-    C --> D[PHP API Endpoints]
-
-    D --> E[Authentication]
-    D --> F[Ride Management]
-    D --> G[Booking Management]
-    D --> H[Ratings and Profiles]
-
-    E --> I[Validation and Authorization]
-    F --> I
-    G --> I
-    H --> I
-
-    I --> J[PDO Database Layer]
-    J --> K[(MySQL Database)]
-
-    K --> L[JSON Response]
-    L --> B
+    A[User Interface] --> B[JavaScript Fetch API]
+    B --> C[PHP API Endpoints]
+    C --> D[Authentication and Validation]
+    D --> E[Application Logic]
+    E --> F[PDO Database Layer]
+    F --> G[(MySQL Database)]
+    G --> H[JSON Response]
+    H --> A
 ```
 
----
+### Application Workflow
 
-## 🔄 Working Mechanism
-
-### 📝 Step 1: Register or Login
-
-Students create an account or log in to access their personalized dashboard.
-
-### 🚘 Step 2: Offer a Ride
-
-A driver publishes a ride by entering:
-
-- Pickup location
-- Destination
-- Departure date and time
-- Available seats
-- Fare per seat
-- Vehicle details and preferences
-
-### 🔍 Step 3: Find a Ride
-
-Passengers search for available rides based on their route and travel date.
-
-### 🎟️ Step 4: Request a Seat
-
-The passenger submits a booking request, initially marked as pending.
-
-### ✅ Step 5: Booking Confirmation
-
-The driver accepts or rejects the request. Upon acceptance, the available seat count is automatically updated.
-
-### ⭐ Step 6: Complete the Ride
-
-After an eligible ride is completed, drivers and passengers can rate each other.
+1. Students register or log in to access their dashboard.
+2. Drivers publish rides with route, departure time, fare and seat details.
+3. Passengers search for suitable rides and request seats.
+4. Drivers accept or reject booking requests.
+5. Seat availability is updated automatically upon acceptance or eligible cancellation.
+6. After completing a ride, eligible participants can submit ratings.
 
 ---
 
-## 🔐 Security & Technical Highlights
 
-- **Password Hashing:** Passwords are stored using PHP's password hashing functions rather than plain text.
-- **Prepared Statements:** PDO parameterized queries help prevent SQL injection.
-- **Session Management:** Authentication checks restrict unauthorized access.
-- **Input Validation:** Reusable validation functions ensure consistent request processing.
-- **Database Transactions:** Related booking and seat availability updates are processed together.
-- **Row-Level Locking:** Concurrent booking operations are handled to prevent inconsistent seat counts.
-- **Data Integrity:** Foreign keys, unique constraints and validation rules maintain database consistency.
-- **Soft Deletion:** Cancelled rides remain in the database to preserve ride history.
+### Dashboard
+
+<img width="1600" height="834" alt="WhatsApp Image 2026-12-01 at 14 53 19" src="https://github.com/user-attachments/assets/5a5a6ee3-172f-4494-b539-cfcb00f4224a" />
+
+### Login Interface
+
+<img width="1600" height="832" alt="WhatsApp Image 2026-12-01 at 23 21 26" src="https://github.com/user-attachments/assets/6a5c5827-9fa9-40aa-a082-d66d3855cb62" />
+
+### Offer a Ride
+
+<img width="1600" height="828" alt="WhatsApp Image 2026-12-01 at 14 53 49" src="https://github.com/user-attachments/assets/0003a1ab-2f86-429d-92dc-3983b4cfb815" />
+
+### Find a Ride
+
+<img width="1600" height="688" alt="WhatsApp Image 2026-12-01 at 14 55 13" src="https://github.com/user-attachments/assets/d7ccbea5-e336-410d-9afc-39489cd111d6" />
+
+### Ride Details
+
+<img width="1600" height="833" alt="WhatsApp Image 2026-12-01 at 23 22 19" src="https://github.com/user-attachments/assets/89fad9a3-4254-461c-b2a2-a1893a85f539" />
+
+### Booking Management
+
+<img width="1600" height="763" alt="WhatsApp Image 2026-12-01 at 14 55 41" src="https://github.com/user-attachments/assets/33ff8c2b-472e-4bb4-9762-482f75c20832" />
+
+### Women-Only Ride Preferences
+
+<img width="1051" height="825" alt="WhatsApp Image 2026-12-01 at 14 53 59" src="https://github.com/user-attachments/assets/7746362b-a699-4bcf-bd97-7c7556eef6bf" />
 
 ---
 
-## 🗄️ Database Design
+## Technical Highlights
 
-The application uses a relational database to manage users, rides, bookings and ratings.
+- **Authentication and Authorization:** Session-based access control and ownership validation for protected operations.
+- **Password Security:** Password hashing and verification using PHP's built-in functions.
+- **SQL Injection Prevention:** Parameterized queries through PDO prepared statements.
+- **Concurrency Management:** Database transactions and row-level locking to maintain consistent seat availability.
+- **Input Validation:** Centralized validation functions shared across API endpoints.
+- **Data Integrity:** Foreign keys, unique constraints and relational database design.
+- **Ride History:** Soft deletion of cancelled rides to preserve historical records.
+- **Modular Backend:** Dedicated API endpoints for authentication, rides, bookings, profiles and ratings.
 
-| Table | Description |
+---
+
+## Database Design
+
+The relational database manages user accounts, ride information, passenger bookings and feedback.
+
+| Table | Purpose |
 |---|---|
-| `users` | Stores user accounts and profile information |
-| `rides` | Stores ride details, preferences and seat availability |
-| `bookings` | Manages passenger requests and booking status |
-| `ratings` | Stores post-trip ratings |
+| `users` | User accounts and profile information |
+| `rides` | Ride details, preferences and seat availability |
+| `bookings` | Passenger requests and booking status |
+| `ratings` | Post-trip ratings |
 
-### 📊 Database Relationships
+### Core Database Relationships
 
 ```mermaid
 erDiagram
@@ -204,37 +142,32 @@ erDiagram
     RIDES ||--o{ BOOKINGS : receives
 ```
 
-### 🗂️ Core Database Schema
+### Database Schema
 
 <img width="304" height="187" alt="Screenshot 2026-12-01 125058" src="https://github.com/user-attachments/assets/83e002ce-89ec-467b-9c8a-6dcdcfe4c115" />
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Campus-Carpool/
-│
 ├── api/
 │   ├── auth/
 │   ├── bookings/
 │   ├── profile/
 │   ├── ratings/
 │   └── rides/
-│
 ├── config/
 │   ├── config.php
 │   └── db.php
-│
 ├── database/
 │   ├── campuscarpool.sql
 │   └── migration files
-│
 ├── includes/
 ├── css/
 ├── js/
 ├── screenshots/
-│
 ├── index.php
 ├── login.php
 ├── register.php
@@ -250,103 +183,35 @@ Campus-Carpool/
 
 ---
 
-## 📸 Screenshots
+## Backend Testing
 
+API responses and database operations were tested locally using browser developer tools and phpMyAdmin.
 
-### 🔑 Login Interface
+| Operation | Expected Behaviour |
+|---|---|
+| User Registration | Create a valid user account |
+| User Login | Authenticate credentials and initiate a session |
+| Ride Creation | Publish a new ride |
+| Ride Search | Return matching active rides |
+| Booking Request | Create a pending passenger request |
+| Booking Acceptance | Confirm booking and update available seats |
+| Ride Cancellation | Cancel ride and associated active bookings |
 
-![Login Interface](screenshots/login.png)
-
----
-
-### 📊 User Dashboard
-
-<img width="1600" height="834" alt="WhatsApp Image 2026-12-01 at 14 53 19" src="https://github.com/user-attachments/assets/5a5a6ee3-172f-4494-b539-cfcb00f4224a" />
-
----
-
-### 🚘 Offer a Ride
-
-<img width="1600" height="828" alt="WhatsApp Image 2026-12-01 at 14 53 49" src="https://github.com/user-attachments/assets/0003a1ab-2f86-429d-92dc-3983b4cfb815" />
-
----
-
-### 🔍 Find a Ride
-
-<img width="1600" height="688" alt="WhatsApp Image 2026-12-01 at 14 55 13" src="https://github.com/user-attachments/assets/d7ccbea5-e336-410d-9afc-39489cd111d6" />
-
----
-
-### 📍 Ride Details
-
-![Ride Details](screenshots/ride-details.png)
-
----
-
-### 🎟️ Booking Management
-
-<img width="1600" height="763" alt="WhatsApp Image 2026-12-01 at 14 55 41" src="https://github.com/user-attachments/assets/33ff8c2b-472e-4bb4-9762-482f75c20832" />
-
----
-
-### 👩 Women-Only Ride Preferences
-
-<img width="1051" height="825" alt="WhatsApp Image 2026-12-01 at 14 53 59" src="https://github.com/user-attachments/assets/7746362b-a699-4bcf-bd97-7c7556eef6bf" />
-
----
-
-## 🧪 Backend & API Testing
-
-The application was tested locally using browser developer tools and phpMyAdmin to verify API responses and database operations.
-
-### 🚗 Ride Creation
+### Ride Creation
 
 <img width="304" height="140" alt="Screenshot 2026-12-01 124734" src="https://github.com/user-attachments/assets/ae06ef60-3243-48f4-8991-a6608d2b8ea8" />
 
-### 🎟️ Passenger Booking Request
+### Booking Request
 
 <img width="305" height="143" alt="Screenshot 2026-12-01 124804" src="https://github.com/user-attachments/assets/4aad1b32-9cb4-41b7-90c0-25333ce11d19" />
 
-### ✅ Booking Acceptance
+### Booking Acceptance
 
-<img width="303" height="145" alt="Screenshot 2026-12-01 124830" src="https://github.com/user-attachments/assets/2a2add69-95a5-4da1-a2ec-d00addcb8c27" />
-
-### Testing Coverage
-
-- Account registration and login
-- Ride creation and search
-- Passenger booking requests
-- Driver acceptance and rejection
-- Seat availability management
-- Ride cancellation
+<img width="303" height="145" alt="Screenshot 2026-12-01 124830" src="https://github.com/user-attachments/assets/2a2add69-95a5-4da1-a2ec-d00addcb8c27" /> 
 
 ---
 
-## 📈 Advantages
-
-### ✅ 1. Cost-Effective Transportation
-
-Helps students reduce daily commuting expenses through shared rides.
-
-### ✅ 2. Convenient Ride Coordination
-
-Centralizes route details, departure times and booking decisions.
-
-### ✅ 3. Privacy-Oriented Features
-
-Provides women-only ride preferences and controlled vehicle information visibility.
-
-### ✅ 4. Sustainable Mobility
-
-Encourages shared transportation and reduces dependence on individual vehicles.
-
-### ✅ 5. Campus Connectivity
-
-Connects students travelling along similar routes and strengthens campus interaction.
-
----
-
-## 🛠️ Installation & Setup
+## Installation and Setup
 
 ### Prerequisites
 
@@ -356,92 +221,73 @@ Connects students travelling along similar routes and strengthens campus interac
 - Git
 - Web browser
 
-### 1️⃣ Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/soumyaraii/Campus-Carpool.git
 ```
 
-### 2️⃣ Configure XAMPP
+### 2. Configure the local server
 
-Move the project folder into the XAMPP `htdocs` directory.
+Move the project into the XAMPP `htdocs` directory and name the folder `CampusCarpool`.
 
 ```text
 C:/xampp/htdocs/CampusCarpool/
 ```
 
-Start Apache and MySQL from the XAMPP Control Panel.
+Start Apache and MySQL using the XAMPP Control Panel.
 
-### 3️⃣ Import the Database
+### 3. Set up the database
 
-- Open `http://localhost/phpmyadmin`
-- Create a database named `campuscarpool`
-- Import `database/campuscarpool.sql`
-- Apply required migrations according to their instructions
+- Navigate to `http://localhost/phpmyadmin`.
+- Create a database named `campuscarpool`.
+- Import `database/campuscarpool.sql`.
+- Apply required incremental migrations according to their instructions.
 
-### 4️⃣ Configure the Application
+### 4. Configure the application
 
-Verify database credentials in:
+Verify database credentials and the application base URL in:
 
 ```text
 config/db.php
-```
-
-Check the application base URL in:
-
-```text
 config/config.php
 ```
 
-### 5️⃣ Run the Application
+### 5. Run the application
 
-Open your browser and navigate to:
+Navigate to:
 
 ```text
 http://localhost/CampusCarpool/
 ```
 
----
-
-## ⚠️ Current Limitations
-
-- Currently configured for local development.
-- Ride coordination depends on user-entered location information.
-- The ratings table requires additional database setup in the current version.
-- Online payments and live location tracking are not implemented.
+**Note:** The ratings table requires additional database setup in the current version. Default database credentials are intended for local development only.
 
 ---
 
-## 🔮 Future Improvements
+## Future Enhancements
 
-- 🗺️ Google Maps integration
-- 📍 Location-based ride matching
-- 🔔 Real-time booking notifications
-- 🎓 University email verification
-- 💳 Online payment integration
-- 📅 Recurring ride scheduling
-- 🌱 Carbon footprint and environmental impact tracking
-- ☁️ Cloud deployment
-
----
-
-## 👥 Developers
-
-Developed collaboratively as part of the Open Source Technologies coursework at **Indira Gandhi Delhi Technical University for Women (IGDTUW)**.
-
-- **[Soumya Rai](https://github.com/soumyaraii)**
-- **[Tanya Sharma](https://github.com/tannie903)**
+- Interactive maps and location-based ride matching
+- University email verification
+- Real-time booking notifications
+- Recurring ride scheduling
+- Online payment integration
+- Environmental impact tracking
+- Cloud deployment
 
 ---
 
-## 📄 Conclusion
+## Developers
 
-CampusCarpool demonstrates how full-stack web development, relational database management and secure booking workflows can be combined to address real-world campus transportation challenges.
+Developed collaboratively as part of the Open Source Technologies coursework at Indira Gandhi Delhi Technical University for Women (IGDTUW).
 
-The platform aims to make everyday commuting more accessible, affordable and sustainable for students.
+| Developer | GitHub |
+|---|---|
+| Soumya Rai | [@soumyaraii](https://github.com/soumyaraii) |
+| Tanya Sharma | [@tannie903](https://github.com/tannie903) |
 
 ---
 
-⭐ If you found this project useful, consider giving it a star!
+*Making campus commuting more affordable, connected and sustainable.*
 
-🌱 Share rides. Save costs. Travel sustainably.
+
