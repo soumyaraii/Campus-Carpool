@@ -132,11 +132,15 @@ The application uses a relational database to manage users, rides, bookings and 
 ### Backend API Testing
 
 <img width="305" height="157" alt="image" src="https://github.com/user-attachments/assets/d4858051-498c-4958-b09c-463e2af99ae6" />
+<img width="304" height="140" alt="image" src="https://github.com/user-attachments/assets/b77b63c9-ce2e-4dd5-815a-5335c29c41c0" />
+<img width="305" height="143" alt="image" src="https://github.com/user-attachments/assets/e982e219-a1e0-4420-8599-8fa319fd89dc" />
+<img width="303" height="145" alt="image" src="https://github.com/user-attachments/assets/01ba073f-70d2-41e1-90a0-c038c4540ec1" />
+<img width="305" height="134" alt="image" src="https://github.com/user-attachments/assets/8ac64908-2afe-46f9-bdc9-1cb3684a8d03" />
 
 
 ### Database Schema
 
-![Database Schema](screenshots/database.png)
+<img width="304" height="187" alt="image" src="https://github.com/user-attachments/assets/7f373c58-71af-4e27-a97b-759ed4afa497" />
 
 ## Installation and Local Setup
 
