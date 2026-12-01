@@ -1,76 +1,220 @@
 # CampusCarpool
 
-A smarter way to share rides. CampusCarpool is a web application for students who travel along the same route. A student with spare seats publishes a trip; other students search for it and request a seat — all in one place instead of scattered group-chat messages.
+### A smarter way to share rides.
 
-# Features
-Accounts – register and log in with secure password hashing and session handling.
-Offer a ride – drivers publish pickup, destination, departure time, seats, fare and vehicle/car details.
-Find rides – passengers search by pickup point, destination and date; results update without a page reload.
-Booking management – passengers request seats; drivers accept or reject requests from My rides; passengers track status and cancel from My bookings.
-Safe seat counting – seats are deducted only when a request is accepted, using database transactions and row locks so the last seat cannot be double-booked.
-Women-only rides – female drivers can offer women-only rides; female passengers can filter for them or for female drivers.
-Privacy – car model and registration number are revealed to a passenger only after acceptance.
-Ratings – after a finished ride, driver and passenger can rate each other (1–5 stars).
-Ride management – drivers can edit, cancel (soft delete) or mark a ride completed.
+CampusCarpool is a full-stack web application designed to simplify ride-sharing among university students. It connects students travelling along similar routes, helping them reduce commuting costs, coordinate journeys and promote sustainable transportation.
+
+## Overview
+
+Traditional carpooling through group chats often leads to scattered information, uncertain seat availability and communication gaps. CampusCarpool addresses these challenges by providing a centralized platform for publishing rides, discovering available trips and managing bookings.
+
+## Key Features
+
+- **User Authentication:** Account registration, login and session-based authentication.
+- **Offer a Ride:** Publish rides with pickup locations, destinations, departure times, fares and vehicle details.
+- **Find a Ride:** Search available rides using location, destination and date filters.
+- **Booking Management:** Request seats, accept or reject passenger requests and cancel bookings.
+- **Dynamic Seat Management:** Automatically update seat availability when bookings are accepted or cancelled.
+- **Women-Only Rides:** Gender-based ride preferences and female-driver filtering for eligible users.
+- **Vehicle Privacy:** Vehicle model and registration details are revealed to passengers after booking acceptance.
+- **Ride Management:** Edit, cancel and complete rides.
+- **Ratings and Feedback:** Drivers and passengers can rate each other after completed trips.
+- **Responsive Interface:** User-friendly interface built with Bootstrap and custom CSS.
 
 ## Tech Stack
-Layer	Technology
-Frontend	HTML, CSS, Bootstrap 5, JavaScript (Fetch API)
-Backend	PHP 8+ (PDO, prepared statements, sessions)
-Database	MySQL / MariaDB (InnoDB)
-Local server	XAMPP (Apache + MySQL), phpMyAdmin
 
-## Project structure
-CampusCarpool/
-├── index.php, register.php, login.php      # public pages
-├── dashboard.php, find-ride.php, offer-ride.php, edit-ride.php,
-│   ride-details.php, my-rides.php, my-bookings.php,
-│   profile.php, trip.php, chat.php         # application pages
-├── api/                                    # JSON endpoints
-│   ├── auth/      (login, register, logout)
-│   ├── bookings/  (create, update)
-│   ├── profile/   (update)
-│   ├── ratings/   (create)
-│   └── rides/     (create, search, update, cancel, complete)
-├── config/        (config.php, db.php)     # app + database setup
-├── database/      (campuscarpool.sql, migration_001 … migration_005)
-├── includes/      (auth-check, validation, preferences, ratings, women-only, navbar, footer)
-├── css/                                    # stylesheets
-└── js/                                     # frontend scripts
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Backend | PHP |
+| Database | MySQL |
+| Database Connectivity | PHP PDO |
+| API Communication | Fetch API, JSON |
+| Development Environment | XAMPP, Apache, phpMyAdmin |
+| Version Control | Git, GitHub |
 
-## Requirements
-- XAMPP (Apache + MySQL)
-- PHP 8.0+ recommended
-- MySQL / MariaDB
-- A modern browser
+## System Architecture
 
-## Run locally
-1. Extract the `campuscarpool_work` folder into XAMPP's `htdocs` directory.
-2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`.
-4. Create/import the database by selecting **Import** and uploading `database/campuscarpool.sql`.
-5. If you already have an older `campuscarpool` database, select it in phpMyAdmin and import `database/migration_002_schema_compatibility.sql` once. This safely adds the `users.gender` and `rides.preferences` columns if they are missing. For a fresh install, the main SQL file already includes both columns.\n6. Check `config/db.php`. The default XAMPP settings are:
-   - host: `localhost`
-   - database: `campuscarpool`
-   - username: `root`
-   - password: empty
-7. Visit `http://localhost/campuscarpool_work/`.
+The application follows a modular architecture with separate frontend pages, backend API endpoints, reusable validation components and a relational database.
 
-## Database Overview
-users – student accounts and profile details (email is unique).
-rides – ride details; driver_id references users.
-bookings – passenger requests; references both rides and users; unique on (ride_id, passenger_id).
-ratings – star ratings; references bookings and users; unique on (booking_id, rater_id).
+```text
+User Interface
+      |
+HTML / CSS / Bootstrap
+      |
+JavaScript (Fetch API)
+      |
+PHP API Endpoints
+      |
+Authentication & Validation
+      |
+PDO / Prepared Statements
+      |
+MySQL Database
+```
 
-## Security Practices Used
-Passwords stored with password_hash() and checked with password_verify()
-PDO prepared statements throughout (protection against SQL injection)
-Session cookies set HttpOnly and SameSite=Lax; session ID regenerated after login/registration
-Server-side validation of all ride, profile and booking input
-Transactions + SELECT … FOR UPDATE to protect seat availability
+## Technical Highlights
 
-## Notes
-- This is a college-project starter, not a production ride-hailing service.
-- It does not include payments, live GPS tracking, real-time chat, email verification or map routing.
-- Use test accounts and sample data. Do not publish real student phone numbers or personal information.
-- If your teammate already has APIs, keep the page UI and update the API URLs/payloads in `js/` to match their backend.
+- Password hashing and verification using PHP's built-in functions.
+- Session-based authentication and authorization.
+- Parameterized SQL queries using PDO prepared statements.
+- Database transactions and row-level locking to maintain consistent seat availability.
+- Foreign keys and database constraints to maintain data integrity.
+- Centralized input validation and reusable backend components.
+- Soft deletion of cancelled rides to preserve ride history.
+- JSON-based communication between frontend and backend.
+
+## Project Structure
+
+```text
+Campus-Carpool/
+├── api/
+│   ├── auth/
+│   ├── bookings/
+│   ├── profile/
+│   ├── ratings/
+│   └── rides/
+├── config/
+│   ├── config.php
+│   └── db.php
+├── database/
+│   ├── campuscarpool.sql
+│   └── migration files
+├── includes/
+├── css/
+├── js/
+├── index.php
+├── login.php
+├── register.php
+├── dashboard.php
+├── find-ride.php
+├── offer-ride.php
+├── my-rides.php
+├── my-bookings.php
+├── profile.php
+└── README.md
+```
+
+## Database Design
+
+The application uses a relational database to manage users, rides, bookings and feedback.
+
+| Table | Purpose |
+|---|---|
+| users | Stores account and profile information |
+| rides | Stores ride details and seat availability |
+| bookings | Manages passenger requests and booking status |
+| ratings | Stores post-trip ratings |
+
+## Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### User Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Find a Ride
+
+![Find Ride](screenshots/find-ride.png)
+
+### Offer a Ride
+
+![Offer Ride](screenshots/offer-ride.png)
+
+### Booking Management
+
+![Booking Management](screenshots/bookings.png)
+
+### Backend API Testing
+
+<img width="305" height="157" alt="image" src="https://github.com/user-attachments/assets/d4858051-498c-4958-b09c-463e2af99ae6" />
+
+
+### Database Schema
+
+![Database Schema](screenshots/database.png)
+
+## Installation and Local Setup
+
+### Prerequisites
+
+- XAMPP
+- PHP
+- MySQL
+- Git
+- Web browser
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Configure the local server
+
+Move the project folder into the XAMPP `htdocs` directory and name it `CampusCarpool`.
+
+```text
+C:/xampp/htdocs/CampusCarpool/
+```
+
+Start Apache and MySQL from the XAMPP Control Panel.
+
+### 3. Set up the database
+
+- Open `http://localhost/phpmyadmin`.
+- Create a database named `campuscarpool`.
+- Import `database/campuscarpool.sql`.
+- Apply any required incremental migrations according to their SQL instructions.
+
+### 4. Configure the application
+
+Verify the database credentials in `config/db.php` and the base URL in `config/config.php`.
+
+### 5. Run the application
+
+Open the following URL in your browser:
+
+```text
+http://localhost/CampusCarpool/
+```
+
+**Setup note:** The ratings table was created separately during local development. Its schema must be added to the database setup files for the ratings functionality to work on a fresh installation.
+
+## Testing
+
+The application was tested locally for:
+
+- Account registration and login
+- Ride creation and search
+- Passenger booking requests
+- Driver acceptance of booking requests
+- Seat availability updates
+- Ride cancellation
+- Database record management
+
+API responses were inspected using browser developer tools, and database records were verified using phpMyAdmin.
+
+## Future Enhancements
+
+- Map integration and location-based ride matching
+- Real-time notifications
+- University email verification
+- Recurring ride scheduling
+- Online payment integration
+- Environmental impact tracking
+
+## Developers
+
+This project was collaboratively developed as part of the Open Source Technologies coursework at Indira Gandhi Delhi Technical University for Women (IGDTUW).
+
+- **Soumya Rai** — Co-developer
+- **Tanya Sharma** — Co-developer
+
+---
+
+Making campus commuting more affordable, convenient and sustainable through shared mobility.
