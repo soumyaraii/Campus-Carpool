@@ -206,7 +206,7 @@ erDiagram
 
 ### 🗂️ Core Database Schema
 
-![Database Schema](screenshots/database-schema.png)
+<img width="304" height="187" alt="Screenshot 2026-12-01 125058" src="https://github.com/user-attachments/assets/83e002ce-89ec-467b-9c8a-6dcdcfe4c115" />
 
 ---
 
